@@ -1,6 +1,6 @@
 # Permalink Generator
 
-[![Jahia 8.2.3+](https://img.shields.io/badge/Jahia-8.2.3%2B-blue)](https://www.jahia.com)
+[![Jahia 8.2.3.11+](https://img.shields.io/badge/Jahia-8.2.3.11%2B-blue)](https://www.jahia.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Jahia Store](https://img.shields.io/badge/Jahia%20Store-permalink--generator-brightgreen)](https://store.jahia.com/contents/modules-repository/org/jahiacommunity/modules/permalink-generator.html)
 
@@ -104,7 +104,7 @@ On rename, move, and regeneration the old vanities are kept as active redirects 
 
 ### Requirements
 
-- Jahia 8.2.3+
+- Jahia 8.2.3.11+
 - `seo` module (Jahia built-in)
 
 ### Installation
