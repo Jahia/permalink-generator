@@ -47,7 +47,7 @@ Copy `.env.example` to `.env` and set:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `JAHIA_IMAGE` | `ghcr.io/jahia/jahia-ee-dev:8.2.3.0` | Jahia Docker image |
+| `JAHIA_IMAGE` | `ghcr.io/jahia/jahia-ee-dev:8.2.3.11` | Jahia Docker image |
 | `TESTS_IMAGE` | `jahia/permalink-generator:latest` | Cypress test image |
 | `MODULE_ID` | `permalink-generator` | Module being tested |
 | `MANIFEST` | `provisioning-manifest-snapshot.yml` | Provisioning manifest |
