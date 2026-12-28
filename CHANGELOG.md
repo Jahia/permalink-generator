@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **Site Settings page in the wrong language** — the page followed the language of the browser instead of the language of the Jahia user. An English user with a French browser saw the page in French inside an English administration. It now uses the user's language, like the rest of the administration.
+
+---
+
 ## [2.0.3] — 2026-11-27
 
 ### Security

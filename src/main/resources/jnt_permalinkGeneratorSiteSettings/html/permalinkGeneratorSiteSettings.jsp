@@ -4,7 +4,8 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%--@elvariable id="renderContext" type="org.jahia.services.render.RenderContext"--%>
-<fmt:setBundle basename="resources.permalink-generator"/>
+<%-- No fmt:setBundle: Jahia already provides the texts of the module in the user's UI language. A
+     bundle opened here would follow the browser's Accept-Language instead. --%>
 
 <template:addResources type="css" resources="admin-bootstrap.css"/>
 
