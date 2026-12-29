@@ -112,6 +112,8 @@ describe('Site settings page', () => {
         save();
         scanPage(AUDIT, 'Scan');
         rowOf(AUDIT, PAGE).find('[data-state="missing"]').should('have.length', 2);
+        // The page scrolls inside the administration, never the administration itself
+        cy.document().its('documentElement').should(root => expect(root.scrollHeight).to.eq(root.clientHeight));
         rowOf(AUDIT, PAGE).find('input[type="checkbox"]').check();
         cy.get(AUDIT).contains('button', 'Generate permalinks (2)').click();
         cy.wait('@action').its('response.statusCode').should('eq', 200);

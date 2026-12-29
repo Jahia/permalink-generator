@@ -185,6 +185,8 @@ $text-muted: #4d4d4d;
 }
 
 .pl_tableWrapper {
+    // Holds the visually hidden texts of the table, which would otherwise make the whole administration scroll
+    position: relative;
     overflow-x: auto;
 }
 
