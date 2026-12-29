@@ -1,34 +1,28 @@
-import {SITE_KEY} from '../support/permalinkgen';
-
-const SETTINGS_PAGE = `/cms/editframe/default/en/sites/${SITE_KEY}.permalinkGeneratorSettings.html`;
-const TITLE_KEY = /title:\s+'([^']*)'/;
+import {openSettings, SITE_KEY} from '../support/permalinkgen';
 
 const setRootLanguage = (language: string) =>
     cy.executeGroovy('groovy/permalinkgen/setUserLanguage.groovy', {USER_PATH: '/users/root', LANGUAGE: language});
 
-// The page title, requested by a browser that prefers the given language
-const titleFor = (browserLanguage: string) =>
-    cy.request({url: SETTINGS_PAGE, headers: {'Accept-Language': browserLanguage}})
-        .then((response: Cypress.Response<string>) => TITLE_KEY.exec(response.body)?.[1]);
+const BROWSER_LANGUAGES = ['en', 'fr', 'de'];
 
 describe('Site settings page — language', () => {
     after(() => {
         setRootLanguage('en');
     });
 
-    it('is in English for an English user, whatever the browser prefers', () => {
-        setRootLanguage('en');
-        cy.login();
-        ['en', 'fr', 'de'].forEach(browserLanguage => {
-            titleFor(browserLanguage).should('eq', 'Permalink Generator');
+    const itFollowsTheUser = (language: string, title: string) => {
+        it(`is in "${language}" for a user who works in "${language}", whatever the browser prefers`, () => {
+            setRootLanguage(language);
+            // The language applies from the next login, and cy.login() reuses its session
+            cy.then(() => Cypress.session.clearAllSavedSessions());
+            cy.login();
+            BROWSER_LANGUAGES.forEach(browserLanguage => {
+                openSettings(SITE_KEY, {headers: {'Accept-Language': browserLanguage}});
+                cy.get('h1:visible').should('have.text', title);
+            });
         });
-    });
+    };
 
-    it('is in French for a French user, whatever the browser prefers', () => {
-        setRootLanguage('fr');
-        cy.login();
-        ['en', 'fr', 'de'].forEach(browserLanguage => {
-            titleFor(browserLanguage).should('eq', 'Générateur de permaliens');
-        });
-    });
+    itFollowsTheUser('en', 'Permalink Generator');
+    itFollowsTheUser('fr', 'Générateur de permaliens');
 });

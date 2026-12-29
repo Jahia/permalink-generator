@@ -8,7 +8,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- **The settings page is a native administration page** — it was an iframe on a JSP. It now uses the design system of Jahia, with **Save** and **Cancel** at the top of the page and one card for each part: settings, audit, regeneration. Its place in the menu, its permission and its languages are the same. The settings that a site already has are kept.
+- **app-shell 4.1.0 is required** — Jahia 8.2.3.x ships an older version. Install app-shell 4.1.0 or later before this version, or the module does not start.
+- **The menu entry shows only on sites where the module is enabled** — on the other sites it used to open an error page.
+
+### Removed
+
+- **Action URL under the module templates** — `/modules/permalink-generator/templates/…/permalinkGeneratorSiteSettings.generatePermalinks.do` no longer exists, because the template is gone. Scripts must call `/cms/render/default/{language}/sites/{siteKey}.generatePermalinks.do`.
+
 ### Fixed
+
+- **Pages listed twice by the scans** — on a site with more than 100 pages, **Load 100 more** could list again pages that were already there.
+- **Excluded paths in the scans** — excluding `/sites/mysite/old` also hid `/sites/mysite/older` from the audit and the regeneration, although the module does generate its URLs. The page now applies the same rule as the module.
+- **Failed preview of a regeneration** — when the preview failed, the page selected every vanity URL for replacement as if it would change. It now shows the error and selects nothing.
+- **Pages marked as generated without a new URL** — the audit marked every selected page as generated, even one that the module skipped. It now marks only the pages that the server confirms.
 
 - **Site Settings page in the wrong language** — the page followed the language of the browser instead of the language of the Jahia user. An English user with a French browser saw the page in French inside an English administration. It now uses the user's language, like the rest of the administration.
 

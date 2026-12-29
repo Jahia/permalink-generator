@@ -12,6 +12,9 @@ export default defineConfig({
     viewportWidth: 1366,
     viewportHeight: 768,
     watchForFileChanges: false,
+    // A cold visit of /jahia/administration waits until app-shell has loaded every UI extension,
+    // which can take longer than the 4 s default.
+    defaultCommandTimeout: 15000,
     e2e: {
         setupNodeEvents(on, config) {
             on(

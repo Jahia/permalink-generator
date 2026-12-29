@@ -10,7 +10,13 @@ export const SITE_A_ADMIN_PW = 'Permalink123!'
 
 // Admin settings URL for a site
 export const adminUrl = (siteKey: string = SITE_KEY) =>
-    `/jahia/administration/${siteKey}/permalinkGeneratorSiteSettings`
+    `/jahia/administration/${siteKey}/permalinkGeneratorSettings`
+
+// Opens the settings page and waits for its form
+export const openSettings = (siteKey: string = SITE_KEY, options: Partial<Cypress.VisitOptions> = {}) => {
+    cy.visit(adminUrl(siteKey), options)
+    cy.get('#permalinkMode').should('be.visible')
+}
 
 // Create the main test site with EN + FR, module enabled from the start
 export const createTestSite = () => {
@@ -78,9 +84,7 @@ export const setSiteMode = (siteKey: string, mode: 'SMART' | 'FORCE') => {
 // against the /sites/<siteKey> node — exactly the authz path under test. We use /cms/render: it gives
 // the correct authorization semantics for a programmatic caller — an authorized caller gets 200, while
 // anonymous and unprivileged callers both get 404 ("resource not available", Jahia's permission denial).
-// (The panel itself posts to the /cms/editframe variant of this same .do because it runs inside the
-// edit iframe; editframe serves anonymous callers a 200 edit-shell, which would mask the anon-denial
-// assertion here, so /cms/render is the faithful endpoint for authz testing.) NB: neither path serializes
+// The settings page posts to this same URL. NB: it does not serialize
 // the action's JSON ActionResult back to a raw cy.request — only a real browser XHR (patched by
 // CsrfGuardJavascriptFilter) reads the body — so tests assert the HTTP status + the JCR side effect,
 // not the response body.
@@ -98,7 +102,7 @@ export const getNodeUuid = (path: string): Cypress.Chainable<string> =>
 // request is rejected HTTP 400 ("Required Token is missing from the Request") BEFORE reaching the
 // action, so authn/authz can never be observed. In the real admin panel the CsrfGuardJavascriptFilter
 // injects a script (served at /modules/CsrfServlet) that monkey-patches XMLHttpRequest to add the
-// `CSRFTOKEN` header on every .do call (see javascript/src/utils/api.js). A programmatic cy.request has
+// `CSRFTOKEN` header on every .do call (see src/javascript/PermalinkGenerator/utils/action.js). A programmatic cy.request has
 // no such patch, so we replicate it: GET that same servlet script and parse the session master token
 // out of it (`var s='CSRFTOKEN',o='<TOKEN>'`), then send it as the CSRFTOKEN header — faithfully
 // traversing the CSRF filter with a genuine token, exactly as the panel does.
@@ -121,7 +125,7 @@ export const postGeneratePermalinksAction = (
     languages: string[],
     opts: { force?: boolean; preview?: boolean; bypassExcluded?: boolean } = {},
 ): Cypress.Chainable<Cypress.Response<any>> => {
-    // Build the body EXACTLY as the panel's URLSearchParams does (javascript/src/components/RegenPanel.jsx):
+    // Build the body EXACTLY as the panel's URLSearchParams does (src/javascript/PermalinkGenerator/utils/action.js):
     // repeated `nodeIds[]=` / `languages[]=` pairs. Cypress's object form-serializer re-brackets a key
     // that already ends in `[]` (producing `nodeIds[][]=`), so the action reads parameters.get("nodeIds[]")
     // as null → 400. Encoding the string by hand preserves the literal `nodeIds[]` key the action expects.
