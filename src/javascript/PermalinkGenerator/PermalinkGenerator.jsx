@@ -122,7 +122,8 @@ export const PermalinkGenerator = ({siteKey}) => {
             content={(
                 <Paper className={styles.pl_card}>
                     {loading ? (
-                        <div className={styles.pl_loading} role="status" aria-label={t('label.loading')}>
+                        <div className={styles.pl_loading}>
+                            <output className={styles.pl_srOnly}>{t('label.loading')}</output>
                             <Loader size="big"/>
                         </div>
                     ) : (

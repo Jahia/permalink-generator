@@ -89,10 +89,11 @@ export const useBulkVanities = ({actionUrl, toRows, isPreselected, isForced, des
             selections,
             isForced,
             onChunk: ({lang, uuids, generated}) => {
+                const sentCells = uuids.map(uuid => ({uuid, lang}));
                 sentCount += uuids.length;
                 setProgress(sentCount / selectedCount);
                 setRows(previous => markGenerated(previous, generated, lang));
-                setSelections(previous => setSelected(previous, uuids.map(uuid => ({uuid, lang})), false));
+                setSelections(previous => setSelected(previous, sentCells, false));
             }
         });
         setProgress(null);

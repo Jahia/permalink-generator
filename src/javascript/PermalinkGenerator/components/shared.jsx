@@ -6,7 +6,7 @@ import styles from '../PermalinkGenerator.module.scss';
 
 // Stays mounted when empty: a live region is only announced when its text changes
 export const Status = ({tone = 'info', children, ...props}) => (
-    <span role="status" aria-live="polite" className={styles[`pl_status_${tone}`]} {...props}>{children}</span>
+    <output aria-live="polite" className={styles[`pl_status_${tone}`]} {...props}>{children}</output>
 );
 
 Status.propTypes = {
