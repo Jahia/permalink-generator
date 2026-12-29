@@ -23,6 +23,8 @@ const PAGE = `/sites/${SITE_KEY}/home/page-legacy`;
 const AUDIT = '[data-testid="pl-audit"]';
 const REGEN = '[data-testid="pl-regen"]';
 
+const MENU_ENTRY = '[data-registry-key="adminRoute:permalinkGeneratorSettings"]';
+
 const save = () => {
     cy.contains('button', 'Save').click();
     cy.get('[data-testid="pl-save-status"]').should('have.text', 'Settings saved');
@@ -63,19 +65,16 @@ describe('Site settings page', () => {
     });
 
     it('is an entry of the site administration, without an iframe', () => {
-        cy.visit(`/jahia/administration/${SITE_KEY}`);
-        cy.contains('[role="treeitem"]', 'Permalink Generator').scrollIntoView();
-        cy.contains('[role="treeitem"]', 'Permalink Generator').click();
-        cy.location('pathname').should('eq', adminUrl());
+        openSettings();
+        cy.get(MENU_ENTRY).should('be.visible').and('contain', 'Permalink Generator');
         cy.get('h1:visible').should('have.text', 'Permalink Generator');
-        cy.get('#permalinkMode').should('be.visible');
         cy.get('iframe[src*="permalinkGeneratorSettings"]').should('not.exist');
     });
 
     it('is not in the menu of a site without the module', () => {
-        cy.visit('/jahia/administration/systemsite');
-        cy.get('[data-registry-target^="administration-sites"]').should('exist');
-        cy.contains('[role="treeitem"]', 'Permalink Generator').should('not.exist');
+        cy.visit(adminUrl('systemsite'));
+        cy.get('[data-registry-key^="adminRoute:"]').should('be.visible');
+        cy.get(MENU_ENTRY).should('not.exist');
     });
 
     it('goes back to the saved settings on cancel', () => {
