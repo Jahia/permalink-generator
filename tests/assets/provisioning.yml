@@ -1,5 +1,11 @@
 - karafCommand: "log:log 'START - permalink-generator provisioning'"
 
+# The settings page needs app-shell 4.1, and Jahia 8.2.3.x ships app-shell 3.x.
+- installOrUpgradeBundle:
+    - 'mvn:org.jahia.modules/app-shell/4.1.0'
+  autoStart: true
+  uninstallPreviousVersion: true
+
 # By file name, uploaded with the request: Jahia 8.2.3.7+ refuses file: URLs in provisioning scripts.
 - installBundle: 'empty-templates-1.0.0.jar'
   autoStart: true
