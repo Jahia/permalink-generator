@@ -5,6 +5,7 @@
   "description": "Site administration page of the Jahia Permalink Generator",
   "scripts": {
     "build": "vite build",
+    "build:production": "yarn test:coverage && yarn build",
     "watch": "vite build --watch",
     "clean": "rimraf *.log src/main/resources/javascript",
     "clean:all": "yarn clean && rimraf node_modules node",
