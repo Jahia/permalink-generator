@@ -25,8 +25,7 @@ $text-muted: #4d4d4d;
     flex-direction: column;
     width: 100%;
 
-    // No gap: the status of the save is always there, and mostly empty
-    > * + *,
+    // The cards bring their own margin; the status of the save is always there, and mostly empty
     > [role='status']:not(:empty) {
         margin-bottom: var(--moon-spacing-medium);
     }
@@ -51,7 +50,8 @@ $text-muted: #4d4d4d;
     margin-bottom: var(--moon-spacing-small);
 }
 
-.pl_description {
+// The doubled class outranks the reset of the Moonstone Typography.
+.pl_description.pl_description {
     margin-bottom: var(--moon-spacing-medium);
 }
 
