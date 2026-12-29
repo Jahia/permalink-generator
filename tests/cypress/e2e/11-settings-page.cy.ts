@@ -67,16 +67,15 @@ describe('Site settings page', () => {
         cy.contains('[role="treeitem"]', 'Permalink Generator').scrollIntoView();
         cy.contains('[role="treeitem"]', 'Permalink Generator').click();
         cy.location('pathname').should('eq', adminUrl());
-        cy.get('h1').should('have.text', 'Permalink Generator');
+        cy.get('h1:visible').should('have.text', 'Permalink Generator');
         cy.get('#permalinkMode').should('be.visible');
         cy.get('iframe[src*="permalinkGeneratorSettings"]').should('not.exist');
     });
 
-    it('is not offered on a site without the module', () => {
-        openSettings();
-        cy.visit(adminUrl('systemsite'));
+    it('is not in the menu of a site without the module', () => {
+        cy.visit('/jahia/administration/systemsite');
+        cy.get('[data-registry-target^="administration-sites"]').should('exist');
         cy.contains('[role="treeitem"]', 'Permalink Generator').should('not.exist');
-        cy.get('#permalinkMode').should('not.exist');
     });
 
     it('goes back to the saved settings on cancel', () => {

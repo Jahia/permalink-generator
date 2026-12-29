@@ -7,7 +7,7 @@ export default () => {
         icon: window.jahia.moonstone.toIconComponent('Link'),
         targets: ['administration-sites:60'],
         requiredPermission: 'siteAdminPermalinkGenerator',
-        // The module only acts on sites where it is enabled, so its settings only show there.
+        // The module only acts on sites where it is enabled: the entry is hidden in the menu of the others.
         requireModuleInstalledOnSite: 'permalink-generator',
         label: 'permalink-generator:label.title',
         isSelectable: true,

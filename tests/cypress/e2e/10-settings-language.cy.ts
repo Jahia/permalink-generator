@@ -18,7 +18,7 @@ describe('Site settings page — language', () => {
             cy.login();
             BROWSER_LANGUAGES.forEach(browserLanguage => {
                 openSettings(SITE_KEY, {headers: {'Accept-Language': browserLanguage}});
-                cy.get('h1').should('have.text', title);
+                cy.get('h1:visible').should('have.text', title);
             });
         });
     };

@@ -12,7 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - **The settings page is a native administration page** — it was an iframe on a JSP. It now uses the design system of Jahia, with **Save** and **Cancel** at the top of the page and one card for each part: settings, audit, regeneration. Its place in the menu, its permission and its languages are the same. The settings that a site already has are kept.
 - **app-shell 4.1.0 is required** — Jahia 8.2.3.x ships an older version. Install app-shell 4.1.0 or later before this version, or the module does not start.
-- **The settings page shows only on sites where the module is enabled.**
+- **The menu entry shows only on sites where the module is enabled** — on the other sites it used to open an error page.
 
 ### Removed
 
