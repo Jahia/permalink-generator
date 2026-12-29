@@ -107,7 +107,7 @@ On rename, move, and regeneration the old vanities are kept as active redirects 
 ### Requirements
 
 - Jahia 8.2.3.11+
-- `app-shell` module 4.1.0 or later. Jahia 8.2.3.x ships an older version: install it from the [Jahia Store](https://store.jahia.com/contents/modules-repository/org/jahia/modules/app-shell.html) first, or the module does not start
+- `app-shell` module 4.1.0 or later. Jahia 8.2.3.x ships an older version: install it from the [Jahia Store](https://store.jahia.com) first, or the module does not start
 - `seo` and `graphql-dxm-provider` modules (Jahia built-in)
 
 ### Installation
