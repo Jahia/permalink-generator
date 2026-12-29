@@ -147,8 +147,8 @@ describe('Site settings page', () => {
             .and('contain', 'renewed');
         waitForVanityUrlContaining(PAGE, 'en', 'renewed');
         // The French URL was not selected
-        getVanityUrls(PAGE).then((response: any) => {
-            const french = response.data.jcr.nodeByPath.vanityUrls.filter((vanity: any) => vanity.language === 'fr');
+        getVanityUrls(PAGE).its('data.jcr.nodeByPath.vanityUrls').then((vanityUrls: {language: string; url: string}[]) => {
+            const french = vanityUrls.filter(({language}) => language === 'fr');
             expect(french).to.have.length(1);
             expect(french[0].url).to.include('ancienne');
         });

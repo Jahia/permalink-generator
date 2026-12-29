@@ -16,7 +16,7 @@ yarn install
 
 ## Run against a local Jahia instance
 
-1. Start Jahia 8.x (tested against **8.2.3**).
+1. Start Jahia 8.2.3.11 or later, with app-shell 4.1.0 or later installed.
 2. Deploy `permalink-generator` — install the OSGi bundle from `../target/` via the Jahia modules UI or karaf.
 3. Run the tests:
 
@@ -88,6 +88,11 @@ Tests run in order. Each spec is numbered to express dependencies.
 | `04-audit-panel.cy.ts` | Audit generation | Pages with no vanity → `generatePermalinks` action creates them in bulk via API. |
 | `05-force-regen.cy.ts` | Force regeneration | SMART mode skips manual vanity; `force=true` overwrites it. |
 | `06-manual-vanity.cy.ts` | SMART mode | Module never overwrites manual vanities on rename; updates prefix on move. |
+| `07-cross-site-authz.cy.ts` | Cross-site authorization | The administrator of a site cannot change the vanity URLs of another site. |
+| `08-action-authz.cy.ts` | Action authorization | Anonymous and unprivileged callers are refused; the site administrator is accepted. |
+| `09-force-mode.cy.ts` | FORCE mode | A rename replaces a manual vanity and keeps it as a redirect. |
+| `10-settings-language.cy.ts` | Page language | The settings page follows the language of the user, not of the browser. |
+| `11-settings-page.cy.ts` | Settings page | Menu entry, save, cancel, audit and regeneration through the page, and a site administrator who is not root. |
 | `99-teardown.cy.ts` | Teardown | Deletes both test sites. |
 
 ## Architecture
@@ -146,16 +151,14 @@ cy.executeGroovy('groovy/permalinkgen/makeVanityManual.groovy', {PATH: nodePath,
 The `generatePermalinks` Jahia action accepts:
 
 ```
-POST /cms/render/default/en/modules/permalink-generator/templates/site-settings-base/permalinkGeneratorSettings/pagecontent/permalinkGeneratorSiteSettings.generatePermalinks.do
+POST /cms/render/default/en/sites/{siteKey}.generatePermalinks.do
 Content-Type: application/x-www-form-urlencoded
 X-Requested-With: XMLHttpRequest
 
 nodeIds[]=<uuid>&languages[]=en[&languages[]=fr][&force=true][&preview=true][&bypassExcluded=true]
 ```
 
-Tests 04 and 05 call this directly via `cy.request()`, bypassing the admin UI (which is rendered inside a GWT iframe inaccessible to Cypress).
-
-The module template path is used (not a site path) because the `permalinkGeneratorSiteSettings` content node under a site is only created when the settings page is first rendered in a browser. The module template node always exists.
+Specs 07 and 08 call it with `cy.request()` (`postGeneratePermalinksAction`), spec 11 through the settings page.
 
 ## Test isolation
 
@@ -167,5 +170,5 @@ The module template path is used (not a site path) because the `permalinkGenerat
 
 1. Import helpers from `../support/permalinkgen`.
 2. Use `waitForVanityUrlContaining` when you expect the URL to change; `waitForVanityUrl` when you only need existence.
-3. If you need to call the action endpoint, use the module template path (`/cms/render/default/en/modules/permalink-generator/templates/...`) — site-specific settings nodes are only created when the settings page is first rendered in a browser, so they don't exist in fresh test sites.
+3. If you need to call the action endpoint, use `postGeneratePermalinksAction(actionUrl(siteKey), …)`: it adds the CSRF token.
 4. Add Groovy fixtures to `cypress/fixtures/groovy/permalinkgen/` for JCR state manipulation that GraphQL mutations can't handle.

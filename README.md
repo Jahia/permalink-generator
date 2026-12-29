@@ -57,7 +57,9 @@ In **FORCE** mode the module replaces all vanities, including manually-set ones.
 
 ### Admin panel
 
-**Site Settings → Permalink Generator**
+**Administration → Sites → *your site* → Permalink Generator**
+
+The entry shows on the sites where the module is enabled, for the users who have the `siteAdminPermalinkGenerator` permission on the site. **Save** and **Cancel** at the top of the page apply to the mode and the excluded paths. The audit and the regeneration below use the saved excluded paths.
 
 ### Modes
 
@@ -78,10 +80,10 @@ Generates vanity URLs in bulk for pages that don't have one yet — useful after
 
 1. Enter a JCR path to scan (defaults to the site root).
 2. Click **Scan** — pages with missing vanities are listed per language.
-3. Select nodes (or **Select All**).
+3. Select languages one by one, by page (first column) or by language (column header).
 4. Click **Generate permalinks**.
 
-Home pages are listed but skipped by the backend.
+Home pages are listed but cannot be selected.
 
 ### Force Regeneration
 
@@ -105,7 +107,8 @@ On rename, move, and regeneration the old vanities are kept as active redirects 
 ### Requirements
 
 - Jahia 8.2.3.11+
-- `seo` module (Jahia built-in)
+- `app-shell` module 4.1.0 or later. Jahia 8.2.3.x ships an older version: install it from the [Jahia Store](https://store.jahia.com/contents/modules-repository/org/jahia/modules/app-shell.html) first, or the module does not start
+- `seo` and `graphql-dxm-provider` modules (Jahia built-in)
 
 ### Installation
 
@@ -144,13 +147,13 @@ src/main/resources/
   META-INF/definitions.cnd               — JCR node types and mixins
   META-INF/rules.drl / rules.dsl         — Drools event rules
 
-javascript/src/
-  index.jsx                              — React entry point (mounts on #permalink-generator-root)
-  PermalinkGeneratorApp.jsx
-  components/SiteSettings.jsx            — mode + excluded paths
-  components/AuditPanel.jsx              — missing permalink audit
-  components/RegenPanel.jsx              — force regeneration
-  utils/api.js                           — gql() and postAction()
+src/javascript/                          — administration page (React, Moonstone, Vite module federation)
+  init.js                                — entry point loaded by app-shell
+  locales/                               — texts of the page (de, en, es, fr, it, pt)
+  PermalinkGenerator/register.jsx        — admin route `permalinkGeneratorSettings`
+  PermalinkGenerator/PermalinkGenerator.jsx — settings, Save and Cancel
+  PermalinkGenerator/components/         — AuditPanel, RegenPanel and their parts
+  PermalinkGenerator/utils/              — scan, generation, call of the action
 
 tests/                                   — @jahia/cypress integration tests
 ```
@@ -162,7 +165,7 @@ tests/                                   — @jahia/cypress integration tests
 | `jmix:permalinkGenerated` | Mixin on a vanity URL node — marks it as module-managed. Absence = manual. |
 | `jmix:permalinkGeneratorSettings` | Site-level settings (`j:permalinkGeneratorMode`, `j:excludedPaths`). |
 | `jmix:permalinkExcluded` | Page-level — module skips this node and descendants. |
-| `jnt:permalinkGeneratorSiteSettings` | Admin panel content node (rendered by JSP). |
+| `jnt:permalinkGeneratorSiteSettings` | No longer used. Kept for the templates that versions up to 2.0.3 imported. |
 
 ### Drools rules (`rules.drl`)
 
@@ -198,16 +201,8 @@ On **rename and move** the content still exists at a new path, so published auto
 
 Requires authentication and the `siteAdminPermalinkGenerator` permission.
 
-The endpoint accepts two URL forms:
-
-**Site-specific** (used at runtime when settings node exists):
 ```
-POST /cms/render/default/en/sites/{siteKey}/settings/site-settings-base/permalinkGeneratorSettings/pagecontent/permalinkGeneratorSiteSettings.generatePermalinks.do
-```
-
-**Module template** (used in tests before settings node is rendered):
-```
-POST /cms/render/default/en/modules/permalink-generator/templates/site-settings-base/permalinkGeneratorSettings/pagecontent/permalinkGeneratorSiteSettings.generatePermalinks.do
+POST /cms/render/default/{language}/sites/{siteKey}.generatePermalinks.do
 ```
 
 Request format:
@@ -247,10 +242,16 @@ Both checks are enforced in the action's `activate()` method via `setRequiredPer
 ### Building
 
 ```bash
-cd javascript
+mvn clean install   # also builds the page, with its own Node.js and Yarn
+```
+
+To work on the page alone:
+
+```bash
 yarn install
-yarn build        # → src/main/resources/javascript/permalink-generator-admin.js
-mvn clean install
+yarn build          # → src/main/resources/javascript (not committed)
+yarn test           # unit tests (Vitest)
+yarn lint
 ```
 
 ### Tests
