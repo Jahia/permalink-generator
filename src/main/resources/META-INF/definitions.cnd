@@ -17,6 +17,7 @@
  extends = jmix:navMenuItem
  itemtype = options
 
-// Content node for the site settings admin page (rendered by the Spring Web Flow)
+// No longer used: the settings page is a React page of the administration. Kept because the templates that
+// versions up to 2.0.3 imported under /modules/permalink-generator/<version> still hold a node of this type.
 [jnt:permalinkGeneratorSiteSettings] > jnt:content, mix:title, jmix:studioOnly, jmix:siteComponent
 

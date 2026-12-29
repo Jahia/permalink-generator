@@ -20,7 +20,8 @@
   </scm>
 
     <properties>
-        <jahia-depends>seo</jahia-depends>
+        <jahia-depends>seo,graphql-dxm-provider,app-shell=4.1</jahia-depends>
+        <yarn.arguments>build</yarn.arguments>
     </properties>
 
 
@@ -60,12 +61,6 @@
     </repositories>
 
     <dependencies>
-        <dependency>
-            <groupId>javax.servlet.jsp</groupId>
-            <artifactId>jsp-api</artifactId>
-            <version>2.2</version>
-            <scope>provided</scope>
-        </dependency>
         <dependency>
             <groupId>com.github.slugify</groupId>
             <artifactId>slugify</artifactId>
@@ -108,25 +103,33 @@
                 <groupId>com.github.eirslett</groupId>
                 <artifactId>frontend-maven-plugin</artifactId>
                 <version>1.15.4</version>
-                <configuration>
-                    <workingDirectory>javascript</workingDirectory>
-                    <nodeVersion>v22.20.0</nodeVersion>
-                    <npmVersion>10.9.3</npmVersion>
-                </configuration>
                 <executions>
                     <execution>
-                        <id>install-node-and-npm</id>
-                        <goals><goal>install-node-and-npm</goal></goals>
-                    </execution>
-                    <execution>
-                        <id>npm-install</id>
-                        <goals><goal>npm</goal></goals>
-                    </execution>
-                    <execution>
-                        <id>npm-build</id>
-                        <goals><goal>npm</goal></goals>
+                        <id>npm install node and yarn</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>install-node-and-yarn</goal>
+                        </goals>
                         <configuration>
-                            <arguments>run build</arguments>
+                            <nodeVersion>v22.20.0</nodeVersion>
+                            <yarnVersion>v1.22.21</yarnVersion>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>yarn install</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>yarn</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>yarn post-install</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>yarn</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>${yarn.arguments}</arguments>
                         </configuration>
                     </execution>
                 </executions>

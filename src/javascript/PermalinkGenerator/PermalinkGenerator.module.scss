@@ -1,0 +1,345 @@
+$border: #767676; // 4.54:1 on white (SC 1.4.11)
+$focus: #07c;
+$text-muted: #4d4d4d;
+
+.pl_srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+// The wrapper of LayoutContent wraps its flex column, so the content takes the width of the page.
+.pl_layout {
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.pl_cards {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    // No gap: the status of the save is always there, and mostly empty
+    > * + *,
+    > [role='status']:not(:empty) {
+        margin-bottom: var(--moon-spacing-medium);
+    }
+}
+
+// A white card per section, on the grey background of the administration.
+.pl_card {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.pl_loading {
+    display: flex;
+    justify-content: center;
+    padding: 3rem;
+}
+
+.pl_panelTitle {
+    display: flex;
+    align-items: center;
+    gap: var(--moon-spacing-small);
+    margin-bottom: var(--moon-spacing-small);
+}
+
+.pl_description {
+    margin-bottom: var(--moon-spacing-medium);
+}
+
+.pl_form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 700px;
+}
+
+.pl_field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.pl_label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.pl_hint {
+    margin: 0;
+    font-size: 0.75rem;
+    color: $text-muted;
+}
+
+.pl_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--moon-spacing-small);
+}
+
+.pl_input {
+    width: min(420px, 100%);
+}
+
+// The doubled class and the doubled :focus-within outrank the border and the focus of Moonstone.
+.pl_input.pl_input,
+.pl_textarea.pl_textarea {
+    border-color: $border;
+
+    &:focus-within:focus-within {
+        border-color: $focus;
+        outline: 2px solid $focus;
+        outline-offset: 2px;
+    }
+}
+
+.pl_select {
+    box-sizing: border-box;
+    width: min(420px, 100%);
+    height: 40px;
+    margin: 0;
+    padding: 0 0.5rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid $border;
+    border-radius: 3px;
+
+    &:focus {
+        border-color: $focus;
+        outline: 2px solid $focus;
+        outline-offset: 2px;
+    }
+}
+
+.pl_modeHelp {
+    margin: 0.375rem 0 0;
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: $text-muted;
+    background: #f5f9fd;
+    border: 1px solid #c8dcea;
+    border-radius: 4px;
+
+    &[data-mode='FORCE'] {
+        background: #fdf6ee;
+        border-color: #f0c890;
+    }
+}
+
+.pl_checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 24px;
+    font-size: 0.875rem;
+}
+
+.pl_card input[type='checkbox']:focus-visible {
+    outline: 2px solid $focus;
+    outline-offset: 2px;
+}
+
+.pl_status_info,
+.pl_status_success,
+.pl_status_warning,
+.pl_status_error {
+    font-size: 0.875rem;
+    color: $text-muted;
+}
+
+.pl_status_success {
+    color: #0a4d25;
+}
+
+.pl_status_warning {
+    color: #8a4500;
+}
+
+.pl_status_error {
+    color: #922b21;
+}
+
+.pl_results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--moon-spacing-medium);
+    margin-top: var(--moon-spacing-medium);
+}
+
+.pl_progress {
+    width: 100%;
+    accent-color: $focus;
+}
+
+.pl_tableWrapper {
+    overflow-x: auto;
+}
+
+.pl_table {
+    width: 100%;
+    font-size: 0.8125rem;
+    border-collapse: collapse;
+
+    th {
+        padding: 0.5rem;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 2px solid #ccd6e0;
+    }
+
+    td {
+        padding: 0.375rem 0.5rem;
+        vertical-align: middle;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    th.pl_langCell,
+    td.pl_langCell {
+        text-align: center;
+    }
+
+    th.pl_langCell > span {
+        display: block;
+    }
+}
+
+// Homepage and finished pages: nothing left to select
+.pl_rowInactive td {
+    background: #f4f4f4;
+}
+
+.pl_path {
+    font-family: monospace;
+    overflow-wrap: anywhere;
+}
+
+.pl_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0 0 var(--moon-spacing-medium);
+    padding: 0;
+    font-size: 0.75rem;
+    color: $text-muted;
+    list-style: none;
+
+    &[hidden] {
+        display: none;
+    }
+
+    li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+}
+
+.pl_pillButton {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+
+    &:disabled {
+        cursor: default;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $focus;
+        outline-offset: 2px;
+    }
+}
+
+// The state shows in the sign and the border style too, not in the colour alone (SC 1.4.1)
+@mixin pill-state($sign, $background, $color, $border-style) {
+    color: $color;
+    background: $background;
+    border: 2px $border-style $color;
+
+    &::before {
+        margin-right: 0.25rem;
+        content: $sign;
+    }
+}
+
+.pl_pill {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 28px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #333;
+    background: #e8eef4;
+    border-radius: 3px;
+
+    &[data-state='existing'],
+    &[data-state='generated'] {
+        @include pill-state('✓', #d4edda, #0f4019, solid);
+    }
+
+    &[data-state='missing'] {
+        @include pill-state('✕', #f8d7da, #721c24, dashed);
+    }
+
+    &[data-state='selected'] {
+        @include pill-state('●', #fff3cd, #5a4200, dotted);
+    }
+
+    &[data-state='stale'] {
+        @include pill-state('↻', #fde8c8, #5e3000, dashed);
+    }
+
+    &[data-state='manual'] {
+        @include pill-state('✎', #ece8f7, #4a2e7a, double);
+    }
+}
+
+.pl_dialog {
+    width: 90vw;
+    max-width: 500px;
+    padding: 1.5rem;
+    border: 1px solid $border;
+    border-radius: 4px;
+
+    h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 0 0 1.25rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: #333;
+    }
+
+    &::backdrop {
+        background: rgb(0 0 0 / 40%);
+    }
+}
+
+.pl_dialogActions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
