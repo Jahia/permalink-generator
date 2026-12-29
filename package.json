@@ -52,7 +52,7 @@
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "graphql": "^15.11.0",
-    "i18next": "23.16.8",
+    "i18next": "26.3.4",
     "jsdom": "^29.1.1",
     "postcss-scss": "^4.0.2",
     "react": "18.3.1",
