@@ -5,7 +5,7 @@ export const BATCH_SIZE = 100;
 const NODE_TYPES = ['jnt:page', 'jmix:mainResource'];
 
 const toQuery = (nodeType, path) =>
-    `SELECT * FROM [${nodeType}] AS n WHERE ISDESCENDANTNODE(n, '${path.replace(/'/g, '\'\'')}')`;
+    `SELECT * FROM [${nodeType}] AS n WHERE ISDESCENDANTNODE(n, '${path.replaceAll('\'', '\'\'')}')`;
 
 export const createScan = path => ({
     path,

@@ -1,10 +1,11 @@
+/* global globalThis */
 import {registry} from '@jahia/ui-extender';
 import React from 'react';
 import {PermalinkGenerator} from './PermalinkGenerator';
 
-export default () => {
+export default function register() {
     registry.add('adminRoute', 'permalinkGeneratorSettings', {
-        icon: window.jahia.moonstone.toIconComponent('Link'),
+        icon: globalThis.jahia.moonstone.toIconComponent('Link'),
         targets: ['administration-sites:60'],
         requiredPermission: 'siteAdminPermalinkGenerator',
         // The module only acts on sites where it is enabled: the entry is hidden in the menu of the others.
@@ -18,4 +19,4 @@ export default () => {
             return <PermalinkGenerator key={siteKey} siteKey={siteKey}/>;
         }
     });
-};
+}

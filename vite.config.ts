@@ -38,7 +38,8 @@ export default defineConfig(({mode}) => ({
         coverage: {
             provider: 'v8',
             include: ['src/javascript/PermalinkGenerator/**/*.{js,jsx}'],
-            exclude: ['**/testing/**', '**/*.test.*']
+            exclude: ['**/testing/**', '**/*.test.*'],
+            reporter: ['text', 'lcov']
         }
     }
 }));

@@ -1,5 +1,6 @@
+/* global globalThis */
 export const getActionUrl = (siteKey, lang) =>
-    `${window.contextJsParameters?.contextPath || ''}/cms/render/default/${lang}/sites/${siteKey}.generatePermalinks.do`;
+    `${globalThis.contextJsParameters?.contextPath || ''}/cms/render/default/${lang}/sites/${siteKey}.generatePermalinks.do`;
 
 const toParams = ({uuids, langs, ...flags}) => {
     const params = new URLSearchParams();

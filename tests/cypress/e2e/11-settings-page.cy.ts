@@ -39,7 +39,7 @@ const setExcludedPaths = (paths: string[]) => {
 const scanPage = (panel: string, button: string) => {
     cy.get(panel).contains('button', button).scrollIntoView();
     cy.get(panel).contains('button', button).click();
-    cy.get(panel).contains('[role="status"]', /pages scanned/).should('exist');
+    cy.get(panel).contains('output', /pages scanned/).should('exist');
 };
 
 const rowOf = (panel: string, path: string) => cy.get(`${panel} tr[data-path="${path}"]`);
@@ -117,7 +117,7 @@ describe('Site settings page', () => {
         rowOf(AUDIT, PAGE).find('input[type="checkbox"]').check();
         cy.get(AUDIT).contains('button', 'Generate permalinks (2)').click();
         cy.wait('@action').its('response.statusCode').should('eq', 200);
-        cy.get(AUDIT).contains('[role="status"]', '✓ 2 permalink(s) generated').should('exist');
+        cy.get(AUDIT).contains('output', '✓ 2 permalink(s) generated').should('exist');
         rowOf(AUDIT, PAGE).find('[data-state="generated"]').should('have.length', 2);
         waitForVanityUrl(PAGE, 'en').should('include', 'legacy');
         waitForVanityUrl(PAGE, 'fr').should('include', 'ancienne');
